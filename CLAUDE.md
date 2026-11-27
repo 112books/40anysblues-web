@@ -289,6 +289,29 @@ Linux» o «fotografia de gran format», en els tres idiomes.
   funcionen amb el mecanisme normal.
 - L'idioma dels `hreflang` surt de `locale` (a `hugo.toml`), que és el mateix
   valor que fa servir el sitemap.
+- **Col·lisions del mapa d'instruments**: la clau és el conjunt de membres, així
+  que dues pàgines de terme amb els mateixos músics cauen a la mateixa entrada
+  (passa amb «maraques» i «ukelele», que només tenen Alan Bike). `alternates.html`
+  només accepta l'entrada del mapa si la versió del propi idioma és la pàgina que
+  s'està renderitzant; si no, es queda amb els enllaços normals d'Hugo. Resultat:
+  «ukelele» enllaça amb les seves traduccions i «maraques» (i «maracas» en ES/EN)
+  queden amb `hreflang` propi i `x-default`, sense enllaços creuats equivocats.
+
+### Sitemaps
+
+- El sitemap **no** és el d'Hugo per defecte: hi ha
+  `themes/40anys/layouts/_default/sitemap.xml`, amb tres diferències:
+  - fa servir `partials/alternates.html`, de manera que el sitemap i l'HTML
+    diuen exactament el mateix (abans les pàgines de terme d'instruments anaven
+    sense `hreflang` o amb l'idioma en format `es` en lloc de `es-ES`);
+  - hi afegeix `x-default` cap al català;
+  - deixa fora les pàgines amb `robots=noindex` (`/cerca/` i `/stats/` en els
+    tres idiomes), llistades a `params.sitemap_exclos` de `hugo.toml`.
+- `<lastmod>` només s'emet si la pàgina té data real (`Lastmod` no zero). El
+  contingut actual no en porta cap, així que no surt; si mai se n'hi afegeix,
+  apareixerà sol.
+- L'índex (`/sitemap.xml`) continua essent el d'Hugo: tres sitemaps fills,
+  `/ca/`, `/es/` i `/en/`, 747 URL cadascun.
 
 ### Schema.org
 

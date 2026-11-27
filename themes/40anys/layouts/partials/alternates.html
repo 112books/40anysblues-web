@@ -23,9 +23,20 @@
   {{- end -}}
   {{- $clau := delimit (sort $membres) "|" -}}
   {{- with index $mapa $clau -}}
-    {{- $out = slice -}}
-    {{- range $lang, $url := . -}}
-      {{- $out = $out | append (dict "lang" $lang "url" $url) -}}
+    {{- /* El mapa es clau pel conjunt de membres, i dues pàgines de terme amb els
+         mateixos músics cauen a la mateixa entrada (la darrera sobreescriu
+         l'anterior). Passa amb «maraques» i «ukelele», que només tenen Alan
+         Bike. Només acceptem l'entrada si la versió del propi idioma és
+         aquesta mateixa pàgina; si no, millor cap hreflang que un d'equivocat. */}}
+    {{- if eq (index . $p.Lang | default "") $p.Permalink -}}
+      {{- $loc := dict -}}
+      {{- range hugo.Sites -}}
+        {{- $loc = merge $loc (dict .Language.Lang (.Language.Locale | default .Language.Lang)) -}}
+      {{- end -}}
+      {{- $out = slice -}}
+      {{- range $lang, $url := . -}}
+        {{- $out = $out | append (dict "lang" (index $loc $lang | default $lang) "url" $url) -}}
+      {{- end -}}
     {{- end -}}
   {{- end -}}
 {{- end -}}

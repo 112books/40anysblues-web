@@ -1,0 +1,47 @@
+{{- /* Sitemap propi (substitueix el d'Hugo per defecte).
+
+     Per què existeix:
+     1. Exclou les pàgines amb robots=noindex (/cerca/, /stats/): no té sentit
+        enviar a Google URLs on li demanem explícitament que no les indexi.
+     2. Fa servir el mateix parcial d'alternates que l'HTML (alternates.html),
+        de manera que el sitemap i l'etiqueta hreflang de cada pàgina diuen
+        exactament el mateix. Això arregla les pàgines de terme d'instruments,
+        on el slug canvia d'idioma (baix / bajo / bass) i el sitemap d'Hugo no
+        les sabia enllaçar.
+     3. Afegeix x-default apuntant al català.
+     4. Emet <lastmod> només si la data és real (Lastmod != zero). Avui el
+        contingut no porta dates, així que no s'emet; si mai se n'hi posen,
+        sortirà sol.
+   */ -}}
+{{- printf "<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\"?>" | safeHTML }}
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  {{- range .Pages }}
+    {{- if .Permalink }}
+      {{- $p := . }}
+      {{- $exclos := site.Params.sitemap_exclos | default (slice "/cerca/" "/stats/") }}
+      {{- $noindex := $p.Params.noindex }}
+      {{- range $exclos }}{{ if in $p.RelPermalink . }}{{ $noindex = true }}{{ end }}{{ end }}
+      {{- if not $noindex }}
+        {{- $alts := partial "alternates.html" . }}
+        {{- $urls := slice }}
+        {{- range $alts }}{{ $urls = $urls | append .url }}{{ end }}
+        {{- /* La pàgina mateixa ha de sortir sempre com a alternat. */}}
+        {{- if not (in $urls .Permalink) }}
+          {{- $alts = $alts | append (dict "lang" (.Language.Locale | default .Lang) "url" .Permalink) }}
+        {{- end }}
+  <url>
+    <loc>{{ .Permalink }}</loc>
+    {{- if not .Lastmod.IsZero }}
+    <lastmod>{{ .Lastmod.Format "2006-01-02T15:04:05-07:00" | safeHTML }}</lastmod>
+    {{- end }}
+    {{- range sort $alts "lang" }}
+    <xhtml:link rel="alternate" hreflang="{{ .lang }}" href="{{ .url }}"/>
+    {{- end }}
+    {{- range $alts }}{{ if eq .lang "ca" }}
+    <xhtml:link rel="alternate" hreflang="x-default" href="{{ .url }}"/>
+    {{- end }}{{ end }}
+  </url>
+      {{- end }}
+    {{- end }}
+  {{- end }}
+</urlset>

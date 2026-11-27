@@ -63,6 +63,10 @@ defaultContentLanguageInSubdir = false
   # Canal de Telegram (font única per a tot el web)
   telegram = 'https://t.me/blues40anysbcn'
   telegram_name = '40 anys de blues a Barcelona'
+  # Fragments de camí que queden fora del sitemap perquè porten robots=noindex
+  # (pàgines de servei: cerca i estadístiques). Es comprova a
+  # themes/40anys/layouts/_default/sitemap.xml.
+  sitemap_exclos = ['/cerca/', '/stats/']
   # Músics que no surten mai al «Músic destacat» de la portada (id = carpeta)
   aleatori_exclosos = ['toni-pedrol', 'julio-lobos', 'carrie-lewis', 'quico-pi-de-la-serra']
 
