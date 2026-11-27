@@ -4,6 +4,11 @@ theme = '40anys'
 defaultContentLanguage = 'ca'
 defaultContentLanguageInSubdir = false
 
+# Dates reals de modificació per a cada pàgina a partir de l'historial de git
+# (alimenta <lastmod> del sitemap). Al CI cal fer checkout amb fetch-depth: 0;
+# si no, totes les pàgines agafarien la data de l'últim commit del clon.
+enableGitInfo = true
+
 [languages]
   [languages.ca]
     label = 'Català'

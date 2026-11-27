@@ -307,9 +307,12 @@ Linux» o «fotografia de gran format», en els tres idiomes.
   - hi afegeix `x-default` cap al català;
   - deixa fora les pàgines amb `robots=noindex` (`/cerca/` i `/stats/` en els
     tres idiomes), llistades a `params.sitemap_exclos` de `hugo.toml`.
-- `<lastmod>` només s'emet si la pàgina té data real (`Lastmod` no zero). El
-  contingut actual no en porta cap, així que no surt; si mai se n'hi afegeix,
-  apareixerà sol.
+- `<lastmod>`: surt a **totes** les pàgines amb la data de l'últim commit que va
+  tocar el fitxer font. Surt de `enableGitInfo = true` (a `hugo.toml`), i per això
+  el CI fa el checkout amb `fetch-depth: 0`: amb un clon superficial totes les
+  pàgines agafarien la mateixa data i el `lastmod` seria mentida. Conseqüència
+  pràctica: qualsevol canvi de contingut, en fer commit, actualitza el `lastmod`
+  del sitemap sense tocar res més.
 - L'índex (`/sitemap.xml`) continua essent el d'Hugo: tres sitemaps fills,
   `/ca/`, `/es/` i `/en/`, 747 URL cadascun.
 

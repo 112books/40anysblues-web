@@ -21,7 +21,12 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
+      # fetch-depth: 0 perquè Hugo pugui llegir la data de l'últim commit de
+      # cada fitxer (enableGitInfo → <lastmod> del sitemap). Amb el clon
+      # superficial totes les pàgines agafarien la mateixa data.
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
 
       - name: Comprova dades i traduccions
         run: |
