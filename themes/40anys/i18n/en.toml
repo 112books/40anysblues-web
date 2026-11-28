@@ -206,7 +206,7 @@ projecte_llibre1_desc = "The first edition of the project. Almost 140 musicians 
 projecte_llibre1_sub = "40 Anys de Blues a Barcelona · 2022"
 projecte_llibre2_sub = "Short first edition · {{ .preu }} € · {{ .soci }} € for SBB members"
 projecte_llibre2_desc = "The definitive edition. {{ .musics }} musicians, complete biographies, definitive photographs. Four decades of a scene that is still alive."
-projecte_llibre2_pres = "Presentation and start of sales: {{ .data }} · {{ .lloc }}."
+projecte_llibre2_pres = "Presented on {{ .data }} at {{ .lloc }}, with sales starting that day."
 projecte_llibre2_reserves = "Reservations and orders by email to <a href=\"{{ .mail }}\">{{ .email }}</a>."
 projecte_preleg = "Prologue"
 projecte_portada_alt = "Cover of the book «40 anys de blues a Barcelona»"
@@ -222,7 +222,7 @@ lb_tancar = "Close"
 lb_prev = "Coming soon"
 lb_avui = "Today"
 lb_venda = "On sale now"
-lb_sub = "{{ .data }} · {{ .lloc }}"
+lb_sub = "Presented on {{ .data }} at {{ .lloc }}"
 lb_dies = "days"
 lb_hores = "hours"
 lb_min = "min"
@@ -250,11 +250,14 @@ lb_telegram = "Or follow us on the <a href=\"{{ .url }}\" target=\"_blank\" rel=
 lb_coberta_alt = "Cover of the book {{ .obra }}"
 
 # --- Event dates (text) ---
-event_titol = "Book presentation + Photo exhibition"
-data_esdeveniment = "6 November · 7 pm"
-data_esdeveniment_curta = "6 November"
+event_titol = "Book presentation and photo exhibition"
+data_esdeveniment = "6 November 2026 · 7 pm"
+data_esdeveniment_curta = "6 November 2026"
 data_reserva_fi = "Wednesday 4 November"
-lb_assumpte = "Reserva 40 anys de blues"
+lb_assumpte = "Comanda 40 anys de blues"
+lb_expo_propera = "Photo exhibition: 6–29 November 2026"
+lb_expo_oberta = "Photo exhibition open until 29 November 2026"
+lb_expo_tancada = "Photo exhibition: on show from 6 to 29 November 2026"
 
 
 

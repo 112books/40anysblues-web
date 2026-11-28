@@ -52,6 +52,10 @@ enableGitInfo = true
   adreca = "C/ Mare de Déu dels Desemparats, 87 · L'Hospitalet de Llobregat"
   maps = "https://maps.google.com/?q=Centre+Cultural+Collblanc+La+Torrassa,+L%27Hospitalet+de+Llobregat"
   ics = '/40anysblues.ics'
+  # Exposició fotogràfica que acompanya el llibre. Mentre és oberta, el panell
+  # en parla en present; a partir de `exposicio_fi`, en passat.
+  exposicio_inici = '2026-11-06T00:00:00+01:00'
+  exposicio_fi = '2026-11-29T23:59:59+01:00'
 
 [params.venda]
   preu = '38'

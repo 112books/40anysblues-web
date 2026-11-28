@@ -1801,6 +1801,12 @@ h1, h2, h3 { font-weight: 700; }
   line-height: 1.45;
   margin: 0;
 }
+.cs-event-expo {
+  font-size: .75rem;
+  color: var(--accent-light);
+  line-height: 1.45;
+  margin: .4rem 0 0;
+}
 .cs-event-sep {
   font-size: .8rem;
   color: var(--text2);

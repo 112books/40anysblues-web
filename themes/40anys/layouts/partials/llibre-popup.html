@@ -17,6 +17,8 @@
 {{ $adreca     := $ev.adreca | default "C/ Mare de Déu dels Desemparats, 87 · L'Hospitalet de Llobregat" }}
 {{ $maps       := $ev.maps | default "https://maps.google.com/?q=Centre+Cultural+Collblanc+La+Torrassa,+L%27Hospitalet+de+Llobregat" }}
 {{ $ics        := $ev.ics | default "/40anysblues.ics" }}
+{{ $expoInici  := $ev.exposicio_inici | default "2026-11-06T00:00:00+01:00" }}
+{{ $expoFi     := $ev.exposicio_fi | default "2026-11-29T23:59:59+01:00" }}
 
 {{ $preu       := $vd.preu | default "38" }}
 {{ $preuSoci   := $vd.preu_soci | default "33" }}
@@ -35,7 +37,8 @@
 
 <aside id="lb-panel" class="lb-panel" aria-label="{{ i18n "lb_aria_panel" }}"
        data-inici="{{ $inici }}" data-reserva-fi="{{ $reservaFi }}"
-       data-obertura="{{ $obertura }}" hidden>
+       data-obertura="{{ $obertura }}"
+       data-expo-inici="{{ $expoInici }}" data-expo-fi="{{ $expoFi }}" hidden>
   <div class="lb-panel-inner">
 
     <button id="lb-tanca" class="lb-tanca" type="button" aria-label="{{ i18n "lb_tancar" }}">&#x2715;</button>
@@ -49,7 +52,7 @@
         <span data-mode="venda" hidden>{{ i18n "lb_venda" }}</span>
       </p>
       <p class="lb-titol">{{ $obra }}</p>
-      <p class="lb-sub">{{ i18n "lb_sub" (dict "data" $dataText "lloc" $lloc) }}</p>
+      <p class="lb-sub">{{ i18n "lb_sub" (dict "data" $dataCurta "lloc" $lloc) }}</p>
 
       <div class="cs-countdown lb-countdown" id="lb-countdown" aria-live="polite">
         <div class="cs-cd-bloc"><span id="lb-cd-dies">—</span><span class="cs-cd-label">{{ i18n "lb_dies" }}</span></div>
@@ -68,7 +71,9 @@
         <p class="cs-event-data">{{ $dataText }}</p>
         <p class="cs-event-lloc">{{ $lloc }}</p>
         <p class="cs-event-adreca"><a href="{{ $maps }}" target="_blank" rel="noopener">{{ $adreca }}</a></p>
-        <p class="cs-event-agenda"><a href="{{ $ics }}">{{ i18n "lb_agenda" }}</a></p>
+        <p class="cs-event-expo" data-expo="propera" hidden>{{ i18n "lb_expo_propera" }}</p>
+        <p class="cs-event-expo" data-expo="oberta" hidden>{{ i18n "lb_expo_oberta" }}</p>
+        <p class="cs-event-expo" data-expo="tancada">{{ i18n "lb_expo_tancada" }}</p>
       </div>
     </div>
 
@@ -145,6 +150,8 @@
   var INICI      = Date.parse(panel.getAttribute('data-inici') || '');
   var RESERVA_FI = Date.parse(panel.getAttribute('data-reserva-fi') || '');
   var OBERTURA   = Date.parse(panel.getAttribute('data-obertura') || '');
+  var EXPO_INI   = Date.parse(panel.getAttribute('data-expo-inici') || '');
+  var EXPO_FI    = Date.parse(panel.getAttribute('data-expo-fi') || '');
   var enPorta    = false;
   if (isNaN(INICI))      INICI = Infinity;
   if (isNaN(RESERVA_FI)) RESERVA_FI = Infinity;
@@ -173,12 +180,28 @@
     }
   }
 
+  // Text de l'exposició: propera, oberta o en passat segons les dates.
+  function aplicaExpo() {
+    var e = 'tancada';
+    if (!isNaN(EXPO_FI)) {
+      var ara = Date.now();
+      if (ara > EXPO_FI) e = 'tancada';
+      else if (!isNaN(EXPO_INI) && ara < EXPO_INI) e = 'propera';
+      else e = 'oberta';
+    }
+    var nodes = panel.querySelectorAll('[data-expo]');
+    for (var i = 0; i < nodes.length; i++) {
+      nodes[i].hidden = nodes[i].getAttribute('data-expo') !== e;
+    }
+  }
+
   function tick() {
     // Si el web està tancat i arriba l'hora d'obertura, obre'l sol.
     if (enPorta && !isNaN(OBERTURA) && Date.now() >= OBERTURA) surtPorta();
 
     // Si la data canvia mentre la pàgina és oberta, actualitza el contingut.
     aplicaMode();
+    aplicaExpo();
 
     var cd = document.getElementById('lb-countdown');
     if (!cd) return;
@@ -256,6 +279,7 @@
   }
 
   aplicaMode();
+  aplicaExpo();
   tick();
   setInterval(tick, 30000);
 
