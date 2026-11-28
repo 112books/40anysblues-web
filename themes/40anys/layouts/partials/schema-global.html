@@ -9,7 +9,8 @@
   {{- $autor = merge $autor (dict "name" .Title "url" .Permalink "jobTitle" .Params.rol) -}}
   {{- with .Params.sameAs -}}{{- $autor = merge $autor (dict "sameAs" .) -}}{{- end -}}
 {{- end -}}
-{{- $editorial := dict "@type" "Organization" "@id" "https://112books.eu/#organization" "name" "112Books" "url" "https://112books.eu" "logo" (dict "@type" "ImageObject" "url" (absURL "/logotips/112books-logo.png")) -}}
+{{- $logo := dict "@type" "ImageObject" "url" (absURL "/logotips/112books-logo.png") "caption" "112Books" "copyrightNotice" "© 112Books" "license" (absLangURL "/legal/avis-legal/") "acquireLicensePage" (absLangURL "/contacte/") -}}
+{{- $editorial := dict "@type" "Organization" "@id" "https://112books.eu/#organization" "name" "112Books" "url" "https://112books.eu" "logo" $logo -}}
 {{- $cerca := dict "@type" "SearchAction" "target" (dict "@type" "EntryPoint" "urlTemplate" (printf "%s?q={search_term_string}" (absLangURL "/cerca/"))) "query-input" "required name=search_term_string" -}}
 {{- $web := dict "@context" "https://schema.org" "@type" "WebSite" "@id" (printf "%s#website" .Site.Home.Permalink) "name" .Site.Title "url" .Site.Home.Permalink "description" .Site.Params.description "inLanguage" .Site.Language.Lang "publisher" $editorial "creator" $autor "potentialAction" $cerca -}}
 <script type="application/ld+json">{{ $web | jsonify | safeJS }}</script>

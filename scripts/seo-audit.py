@@ -8,7 +8,11 @@ Revisa l'HTML de public/ (cal haver executat `hugo` abans) i comprova:
   - Que la metadescripcio no caigui al text general del lloc (senyal que la
     pagina no te descripcio propia) i que no superi els 160 caracters.
   - Que els titols no es repeteixin dins del mateix idioma.
-  - Que el JSON-LD sigui valid i quins tipus de schema porta cada seccio.
+  - Que el JSON-LD sigui valid (cada bloc ha de tenir un objecte a dalt de tot;
+    un string solt es el que Google reporta com a «dades que no es poden analitzar»)
+    i quins tipus de schema porta cada seccio.
+  - Que cada ImageObject porti license, acquireLicensePage i copyrightNotice
+    (les metadades d'imatge que demana Google).
   - Quines pagines porten noindex (nomes hauria de ser /cerca/).
 
 Sortida: 0 si no hi ha errors greus (JSON-LD invalid, canonical o hreflang que
@@ -38,6 +42,20 @@ DESC_GENERICA = (
     "Photographic and biographical archive of Barcelona's blues scene",
 )
 LD = re.compile(r"<script type=application/ld[+]json>(.*?)</script>", re.S)
+
+META_IMATGE = ("license", "acquireLicensePage", "copyrightNotice")
+
+
+def imatges(node):
+    """Recorre un schema i retorna tots els ImageObject que hi ha a dins."""
+    if isinstance(node, dict):
+        if node.get("@type") == "ImageObject":
+            yield node
+        for valor in node.values():
+            yield from imatges(valor)
+    elif isinstance(node, list):
+        for valor in node:
+            yield from imatges(valor)
 
 
 def seccio(ruta: str) -> str:
@@ -92,6 +110,7 @@ def main() -> int:
 
     tipus = collections.Counter()
     invalid = []
+    imatges_sense_meta = []
     per_seccio = collections.defaultdict(set)
     for p in pagines:
         for blob in p["ld"]:
@@ -101,9 +120,18 @@ def main() -> int:
                 invalid.append(p["ruta"])
                 continue
             for it in d if isinstance(d, list) else [d]:
+                # Un string solt a dalt de tot es el JSON-LD que Google no sap
+                # analitzar; no te "@type" i no s'ha de comptar com a schema.
+                if not isinstance(it, dict):
+                    invalid.append(f'{p["ruta"]} (top-level {type(it).__name__})')
+                    continue
                 t = it.get("@type")
                 tipus[t] += 1
                 per_seccio[seccio(p["ruta"])].add(t)
+                for imatge in imatges(it):
+                    falten = [k for k in META_IMATGE if k not in imatge]
+                    if falten:
+                        imatges_sense_meta.append((p["ruta"], imatge.get("url") or imatge.get("contentUrl"), falten))
 
     noindex = [p["ruta"] for p in pagines if "noindex" in p["robots"]]
 
@@ -123,6 +151,10 @@ def main() -> int:
         errors += len(invalid)
         for r in invalid[:10]:
             print("  ", r)
+    print(f"\nImageObject sense metadades d'imatge: {len(imatges_sense_meta)}")
+    if imatges_sense_meta:
+        for ruta, url, falten in imatges_sense_meta[:10]:
+            print(f"   {ruta} -> {url} (falta: {', '.join(falten)})")
     print("Tipus de schema:", dict(tipus.most_common()))
     for s, t in sorted(per_seccio.items()):
         print(f"  {s:14} {sorted(t)}")

@@ -107,13 +107,19 @@
 
 {{- $img := or (.Resources.GetMatch "*.jpg") (.Resources.GetMatch "*.png") (.Resources.GetMatch "*.webp") -}}
 {{- $person := dict "@context" "https://schema.org" "@type" "Person" "@id" (printf "%s#person" .Permalink) "name" (cond (and .Params.nom_complet (ne .Params.nom_complet "")) .Params.nom_complet .Title) "url" .Permalink "mainEntityOfPage" .Permalink "description" (.Summary | plainify | htmlUnescape | truncate 200) "inLanguage" .Site.Language.Lang -}}
-{{/* La imatge es un retrat d'estudi: se'n declara l'autoria i la data de sessio. */}}
+{{/* La imatge es un retrat d'estudi: se'n declara l'autoria, la data de sessio
+     i les dades de llicencia que demana Google per a les metadades d'imatge
+     (license, acquireLicensePage i copyrightNotice). */}}
 {{- if $img -}}
-  {{- $retrat := dict "@type" "ImageObject" "url" $img.Permalink "caption" (i18n "alt_retrat" (dict "nom" $.Title "instruments" (delimit ($.Params.instruments | default slice) ", "))) "creator" (dict "@type" "Person" "name" "Joan Linux" "url" (absLangURL "/autors/joan-linux/")) "creditText" "Joan Linux" "copyrightHolder" (dict "@type" "Organization" "name" "112Books") "contentLocation" (dict "@type" "Place" "name" "Barcelona") -}}
+  {{- $iso := "" -}}
   {{- with .Params.session_date -}}
-    {{- $iso := replaceRE "^(\\d{2})/(\\d{2})/(\\d{4})$" "$3-$2-$1" . -}}
-    {{- if findRE "^\\d{4}-\\d{2}-\\d{2}$" $iso -}}{{- $retrat = merge $retrat (dict "datePublished" $iso) -}}{{- end -}}
+    {{- $candidat := replaceRE "^(\\d{2})/(\\d{2})/(\\d{4})$" "$3-$2-$1" . -}}
+    {{- if findRE "^\\d{4}-\\d{2}-\\d{2}$" $candidat -}}{{- $iso = $candidat -}}{{- end -}}
   {{- end -}}
+  {{- $copyright := "© Joan Linux" -}}
+  {{- if $iso -}}{{- $copyright = printf "© %s Joan Linux" (substr $iso 0 4) -}}{{- end -}}
+  {{- $retrat := dict "@type" "ImageObject" "url" $img.Permalink "width" $img.Width "height" $img.Height "caption" (i18n "alt_retrat" (dict "nom" $.Title "instruments" (delimit ($.Params.instruments | default slice) ", "))) "creator" (dict "@type" "Person" "name" "Joan Linux" "url" (absLangURL "/autors/joan-linux/")) "creditText" "Joan Linux" "copyrightHolder" (dict "@type" "Organization" "name" "112Books") "copyrightNotice" $copyright "license" (absLangURL "/legal/avis-legal/") "acquireLicensePage" (absLangURL "/contacte/") "contentLocation" (dict "@type" "Place" "name" "Barcelona") -}}
+  {{- with $iso -}}{{- $retrat = merge $retrat (dict "datePublished" .) -}}{{- end -}}
   {{- $person = merge $person (dict "image" $retrat) -}}
 {{- end -}}
 {{- with .Params.malnom -}}{{- $person = merge $person (dict "alternateName" .) -}}{{- end -}}
