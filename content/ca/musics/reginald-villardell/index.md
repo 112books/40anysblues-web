@@ -17,7 +17,7 @@ bands:
 - Berti Laski, Canary Sect
 - The Junk Express
 - Wax & Boogie
-- Johnny “Big Stone” & The Blues Workers
+- Johnny Big Stone & the Blues Workers
 - Poyo Moya Trio
 ordre: 999
 draft: false

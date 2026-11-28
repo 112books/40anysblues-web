@@ -12,16 +12,22 @@
      4. Emet <lastmod> només si la data és real (Lastmod != zero). Avui el
         contingut no porta dates, així que no s'emet; si mai se n'hi posen,
         sortirà sol.
+     5. Dedueix les URL repetides: dos termes de taxonomia que slugifiquen igual
+        («Johnny Big Stone & the Blues Workers» i «Johnny “Big Stone” & The
+        Blues Workers») generen dues pàgines amb la mateixa adreça, i el
+        sitemap no pot enviar el mateix <loc> dues vegades.
    */ -}}
 {{- printf "<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\"?>" | safeHTML }}
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  {{- $vistos := slice }}
   {{- range .Pages }}
     {{- if .Permalink }}
       {{- $p := . }}
       {{- $exclos := site.Params.sitemap_exclos | default (slice "/cerca/" "/stats/") }}
       {{- $noindex := $p.Params.noindex }}
       {{- range $exclos }}{{ if in $p.RelPermalink . }}{{ $noindex = true }}{{ end }}{{ end }}
-      {{- if not $noindex }}
+      {{- if and (not $noindex) (not (in $vistos .Permalink)) }}
+        {{- $vistos = $vistos | append .Permalink }}
         {{- $alts := partial "alternates.html" . }}
         {{- $urls := slice }}
         {{- range $alts }}{{ $urls = $urls | append .url }}{{ end }}
