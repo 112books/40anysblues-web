@@ -4,6 +4,9 @@
 {{ define "title" }}{{ i18n "home_title" }}{{ end }}
 {{ define "main" }}
 
+{{/* Correu d'encàrrec del llibre: l'assumpte surt de la mateixa clau que el panell. */}}
+{{ $mailLlibre := printf "mailto:%s?subject=%s" "info@societatbluesbarcelona.org" (replace (i18n "lb_assumpte") " " "%20") }}
+
 {{/* Random musician */}}
 {{ $musics := slice }}
 {{ $exclosos := site.Params.aleatori_exclosos | default slice }}
@@ -72,7 +75,7 @@
               <h3>40 Anys de Blues a Barcelona</h3>
               <p class="llibre-sub">{{ i18n "home_llibre1_sub" (dict "data" (i18n "data_esdeveniment_curta") "preu" (site.Params.venda.preu | default "38") "soci" (site.Params.venda.preu_soci | default "33")) }}</p>
               <p>{{ i18n "home_llibre1_desc" (dict "musics" hugo.Data.stats.total_musics) }}</p>
-              <a class="btn" href="mailto:info@societatbluesbarcelona.org?subject=Reserva%2040%20anys%20de%20blues">{{ i18n "home_llibre1_btn" }}</a>
+              <a class="btn" href="{{ $mailLlibre }}">{{ i18n "home_llibre1_btn" }}</a>
             </div>
           </div>
           <div class="llibre-home-card">

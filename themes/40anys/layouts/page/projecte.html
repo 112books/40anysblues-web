@@ -2,7 +2,7 @@
 {{ $stats := hugo.Data.stats }}
 {{ $ev := site.Params.esdeveniment | default dict }}
 {{ $vd := site.Params.venda | default dict }}
-{{ $mailLlibre := printf "mailto:%s?subject=%s" ($vd.email | default "info@societatbluesbarcelona.org") (replace ($vd.assumpte | default "Reserva 40 anys de blues") " " "%20") }}
+{{ $mailLlibre := printf "mailto:%s?subject=%s" ($vd.email | default "info@societatbluesbarcelona.org") (replace (site.Params.venda.assumpte | default (i18n "lb_assumpte")) " " "%20") }}
 <div class="content-page projecte-page">
   <div class="container">
     <div class="projecte-layout">
