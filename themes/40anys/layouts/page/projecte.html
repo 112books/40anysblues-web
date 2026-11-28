@@ -84,6 +84,7 @@
                 <p class="llibre-desc">{{ i18n "projecte_llibre2_desc" (dict "musics" $stats.total_musics) }}</p>
                 <p class="llibre-desc">{{ i18n "projecte_llibre2_pres" (dict "data" (i18n "data_esdeveniment_curta") "lloc" ($ev.lloc | default "Centre Cultural Collblanc La Torrassa")) }}</p>
                 <p class="llibre-desc">{{ i18n "projecte_llibre2_reserves" (dict "mail" $mailLlibre "email" ($vd.email | default "info@societatbluesbarcelona.org")) | safeHTML }}</p>
+                <p class="llibre-isbn">{{ i18n "projecte_llibre2_isbn" (dict "isbn" "978-84-122960-3-7" "dl" "B 19070-2026") }}</p>
               </div>
             </div>
           </div>
@@ -252,6 +253,10 @@
     ],
     "publisher": {"@type": "Organization", "name": "112Books", "url": "https://112books.eu"},
     "datePublished": "2026",
+    "isbn": "978-84-122960-3-7",
+    "identifier": [
+      {"@type": "PropertyValue", "propertyID": "Dipòsit legal", "value": "B 19070-2026"}
+    ],
     "inLanguage": "ca",
     "bookFormat": "https://schema.org/Hardcover",
     "about": {"@type": "Thing", "name": "Blues a Barcelona"},
