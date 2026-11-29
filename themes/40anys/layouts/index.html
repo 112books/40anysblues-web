@@ -70,23 +70,25 @@
         <span class="random-label">{{ i18n "home_llibres_label" }}</span>
         <div class="random-llibres-stack">
           <div class="llibre-home-card">
-            <img src="/llibres/40anysbluesbarcelona.webp" width="797" height="1129" alt="40 Anys de Blues a Barcelona">
+            <a href="https://www.112books.eu/product/40-anys-de-blues-a-barcelona/" target="_blank" rel="noopener">
+              <img src="/llibres/40anysbluesbarcelona.webp" width="797" height="1129" alt="40 Anys de Blues a Barcelona">
+            </a>
             <div class="llibre-home-info">
-              <h3>40 Anys de Blues a Barcelona</h3>
+              <h3><a href="https://www.112books.eu/product/40-anys-de-blues-a-barcelona/" target="_blank" rel="noopener">40 Anys de Blues a Barcelona</a></h3>
               <p class="llibre-sub">{{ i18n "home_llibre1_sub" (dict "data" (i18n "data_esdeveniment_curta") "preu" (site.Params.venda.preu | default "38") "soci" (site.Params.venda.preu_soci | default "33")) }}</p>
               <p>{{ i18n "home_llibre1_desc" (dict "musics" hugo.Data.stats.total_musics) }}</p>
               <a class="btn" href="{{ $mailLlibre }}">{{ i18n "home_llibre1_btn" }}</a>
             </div>
           </div>
           <div class="llibre-home-card">
-            <a href="https://www.112books.eu/producte/preses-falses-40-anys-de-blues-a-barcelona/" target="_blank" rel="noopener">
+            <a href="https://www.112books.eu/product/preses-falses-40-anys-de-blues-a-barcelona/" target="_blank" rel="noopener">
               <img src="/llibres/Preses-Falses.webp" width="600" height="842" alt="Preses Falses">
             </a>
             <div class="llibre-home-info">
-              <h3><a href="https://www.112books.eu/producte/preses-falses-40-anys-de-blues-a-barcelona/" target="_blank" rel="noopener">Preses Falses</a></h3>
+              <h3><a href="https://www.112books.eu/product/preses-falses-40-anys-de-blues-a-barcelona/" target="_blank" rel="noopener">Preses Falses</a></h3>
               <p class="llibre-sub">{{ i18n "home_llibre2_sub" }}</p>
               <p>{{ i18n "home_llibre2_desc" }}</p>
-              <a href="https://www.112books.eu/producte/preses-falses-40-anys-de-blues-a-barcelona/" target="_blank" rel="noopener" class="btn">{{ i18n "home_llibre2_btn" }}</a>
+              <a href="https://www.112books.eu/product/preses-falses-40-anys-de-blues-a-barcelona/" target="_blank" rel="noopener" class="btn">{{ i18n "home_llibre2_btn" }}</a>
             </div>
           </div>
         </div>
