@@ -87,7 +87,7 @@
                 <p class="llibre-desc">{{ i18n "projecte_llibre2_pres" (dict "data" (i18n "data_esdeveniment_curta") "lloc" ($ev.lloc | default "Centre Cultural Collblanc La Torrassa")) }}</p>
                 <p class="llibre-desc">{{ i18n "projecte_llibre2_reserves" (dict "mail" $mailLlibre "email" ($vd.email | default "info@societatbluesbarcelona.org")) | safeHTML }}</p>
                 <p class="llibre-isbn">{{ i18n "projecte_llibre2_isbn" (dict "isbn" "978-84-122960-3-7" "dl" "B 19070-2026") }}</p>
-                <p class="llibre-ressenya"><a class="btn" href="https://www.112books.eu/product/40-anys-de-blues-a-barcelona/#tab-reviews" target="_blank" rel="noopener">{{ i18n "projecte_llibre2_ressenya" }}</a></p>
+                <p class="llibre-ressenya"><a class="btn" href="https://www.112books.eu/product/40-anys-de-blues-a-barcelona/#tab-reviews" target="_blank" rel="noopener"><span class="llibre-ressenya-q">{{ i18n "projecte_llibre2_ressenya_pregunta" }}</span>{{ i18n "projecte_llibre2_ressenya" }}</a></p>
               </div>
             </div>
           </div>
