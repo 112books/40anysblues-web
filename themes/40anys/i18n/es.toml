@@ -185,6 +185,7 @@ projecte_llibre2_desc = "La edición definitiva. {{ .musics }} músicos, biograf
 projecte_llibre2_pres = "Presentado el {{ .data }} en {{ .lloc }}, con el inicio de la venta."
 projecte_llibre2_reserves = "Encargos por correo a <a href=\"{{ .mail }}\">{{ .email }}</a>. La venta y la distribución las gestiona la SBB."
 projecte_llibre2_isbn = "ISBN {{ .isbn }} · Depósito legal {{ .dl }}"
+projecte_llibre2_ressenya = "¿Has leído el libro? Deja tu reseña"
 projecte_preleg = "Prólogo"
 projecte_portada_alt = "Portada del libro «40 anys de blues a Barcelona»"
 projecte_premsa = "Dónde se habla de «40 anys de blues a Barcelona»"

@@ -818,6 +818,8 @@ h1, h2, h3 { font-weight: 700; }
 .llibre-info p { font-size: .85rem; color: var(--text2); margin-top: .3rem; }
 .llibre-desc { color: var(--text) !important; }
 .llibre-isbn { font-size: .75rem !important; color: var(--text2) !important; }
+.llibre-ressenya { margin-top: .9rem; }
+.llibre-ressenya .btn { padding: .55rem 1.2rem; font-size: .82rem; }
 .llibre-info h3 a { color: inherit; }
 .llibre-info h3 a:hover { color: var(--accent-light); }
 .llibre-enllac { flex-shrink: 0; }
