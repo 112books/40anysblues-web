@@ -1,0 +1,18 @@
+{{/* Retorna true si la pàgina no s'ha d'indexar.
+
+     Tres casos:
+       1. El frontmatter porta `noindex: true`.
+       2. El camí és a `params.sitemap_exclos` (/cerca/, /stats/).
+       3. És una pàgina de terme de `bands` amb un sol membre: la fitxa
+          repeteix la del músic i Google la deixa fora de l'índex igualment.
+
+     Es fa servir a la capçalera (meta robots) i al sitemap, perquè tots dos
+     diguin el mateix. */}}
+{{- $noindex := .Params.noindex -}}
+{{- range site.Params.sitemap_exclos | default (slice "/cerca/" "/stats/") -}}
+  {{- if in $.RelPermalink . }}{{ $noindex = true }}{{ end -}}
+{{- end -}}
+{{- if and (eq .Kind "term") (eq .Section "bands") (eq (len .Pages) 1) -}}
+  {{- $noindex = true -}}
+{{- end -}}
+{{- return $noindex -}}

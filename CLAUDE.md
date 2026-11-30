@@ -359,9 +359,13 @@ confirmades per l'autor l'11 de novembre de 2026.
 
 ### Decisions preses
 
-- **Grups d'un sol membre** (424 de les 530 formacions): es mantenen indexats.
-  Són entitats reals, amb text propi, `MusicGroup` i enllaços als membres; no
-  s'hi posa `noindex` (decisió de l'11 de novembre de 2026).
+- **Grups d'un sol membre** (423 de les 529 formacions): **noindex, follow** i
+  fora del sitemap. Decisió del 29 de novembre de 2026, que substitueix la de
+  l'11 de novembre (aleshores es mantenien indexats). Motiu: Search Console
+  reportava 798 pàgines «rastrejades i no indexades» i aquestes fitxes, que
+  repeteixen la del músic, són quasi el 57% de les URL del lloc. La lògica viu a
+  `partials/noindex.html` i la fan servir la capçalera i el sitemap, perquè
+  tots dos diguin el mateix.
 - **Títols repetits** entre una fitxa de grup i la del músic amb el mateix nom
   («Tota Blues», «Alan Bike»…): són entitats distintes i es deixen així.
 - **«Los Tres Cerditos»**: la fitxa d'Alan Bike deia «Los tres cerditos» i la de

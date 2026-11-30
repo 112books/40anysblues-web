@@ -158,7 +158,9 @@ def main() -> int:
     print("Tipus de schema:", dict(tipus.most_common()))
     for s, t in sorted(per_seccio.items()):
         print(f"  {s:14} {sorted(t)}")
-    print(f"\nPagines amb noindex: {noindex or 'cap'}")
+    print(f"\nPagines amb noindex: {len(noindex)}")
+    for r in noindex[:5]:
+        print("  ", r)
 
     if sense_canonical or sense_hreflang:
         errors += len(sense_canonical) + len(sense_hreflang)

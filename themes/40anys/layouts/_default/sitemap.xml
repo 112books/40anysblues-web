@@ -23,9 +23,7 @@
   {{- range .Pages }}
     {{- if .Permalink }}
       {{- $p := . }}
-      {{- $exclos := site.Params.sitemap_exclos | default (slice "/cerca/" "/stats/") }}
-      {{- $noindex := $p.Params.noindex }}
-      {{- range $exclos }}{{ if in $p.RelPermalink . }}{{ $noindex = true }}{{ end }}{{ end }}
+      {{- $noindex := partial "noindex.html" $p }}
       {{- if and (not $noindex) (not (in $vistos .Permalink)) }}
         {{- $vistos = $vistos | append .Permalink }}
         {{- $alts := partial "alternates.html" . }}
