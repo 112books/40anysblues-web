@@ -9,9 +9,8 @@ instruments:
 - Guitarra
 - Voz
 bands:
-- The Wakan Blues Band
-- Woolfi and the Little Band
-- Monterrey Band
+- Woolfi & The Big Wheels
+- Monterey Band
 ordre: 999
 draft: false
 session_date: 29/05/2023
