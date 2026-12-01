@@ -313,8 +313,14 @@ Linux» o «fotografia de gran format», en els tres idiomes.
   pàgines agafarien la mateixa data i el `lastmod` seria mentida. Conseqüència
   pràctica: qualsevol canvi de contingut, en fer commit, actualitza el `lastmod`
   del sitemap sense tocar res més.
-- L'índex (`/sitemap.xml`) continua essent el d'Hugo: tres sitemaps fills,
-  `/ca/`, `/es/` i `/en/`, 747 URL cadascun.
+- **`/sitemap.xml` no és l'índex d'Hugo, sinó un sol mapa amb totes les
+  llengües**: `layouts/_default/sitemapindex.xml` genera un `<urlset>` amb les
+  969 URL (323 per idioma) i les seves variants `hreflang`. Es va canviar l'1 de
+  desembre de 2026 perquè Search Console no va poder llegir mai l'índex (sortia
+  «No s'ha pogut recollir» des del primer enviament). Així Google només ha de
+  recollir un fitxer, que és també el format que recomana per a llocs
+  multillengua. Els mapes per idioma es continuen generant a `/ca/`, `/es/` i
+  `/en/` amb el mateix `_default/sitemap.xml`.
 
 ### Schema.org
 

@@ -1,0 +1,47 @@
+{{- /* Sitemap únic per a totes les llengües a /sitemap.xml.
+
+     Per què no s'usa l'índex d'Hugo: Search Console no ha aconseguit llegir
+     mai /sitemap.xml (índex → /ca/, /es/, /en/) i l'ha marcat «No s'ha pogut
+     recollir». Amb un sol <urlset> amb les 969 URL i les seves variants
+     hreflang, Google només ha de recollir un fitxer. És també la forma que
+     recomana Google per a llocs multillengua: un mapa amb anotacions
+     hreflang, en lloc d'un índex.
+
+     Els mapes per idioma (/ca/sitemap.xml, /es/sitemap.xml, /en/sitemap.xml)
+     es continuen generant amb _default/sitemap.xml i no canvien.
+
+     Mateixes regles que aquell: fora les pàgines noindex i sense <loc>
+     duplicats. */ -}}
+{{- printf "<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\"?>" | safeHTML }}
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  {{- $vistos := slice }}
+  {{- range hugo.Sites }}
+    {{- range .Pages }}
+      {{- if .Permalink }}
+        {{- $p := . }}
+        {{- $noindex := partial "noindex.html" $p }}
+        {{- if and (not $noindex) (not (in $vistos .Permalink)) }}
+          {{- $vistos = $vistos | append .Permalink }}
+          {{- $alts := partial "alternates.html" . }}
+          {{- $urls := slice }}
+          {{- range $alts }}{{ $urls = $urls | append .url }}{{ end }}
+          {{- if not (in $urls .Permalink) }}
+            {{- $alts = $alts | append (dict "lang" (.Language.Locale | default .Lang) "url" .Permalink) }}
+          {{- end }}
+  <url>
+    <loc>{{ .Permalink }}</loc>
+    {{- if not .Lastmod.IsZero }}
+    <lastmod>{{ .Lastmod.Format "2006-01-02T15:04:05-07:00" | safeHTML }}</lastmod>
+    {{- end }}
+    {{- range sort $alts "lang" }}
+    <xhtml:link rel="alternate" hreflang="{{ .lang }}" href="{{ .url }}"/>
+    {{- end }}
+    {{- range $alts }}{{ if eq .lang "ca" }}
+    <xhtml:link rel="alternate" hreflang="x-default" href="{{ .url }}"/>
+    {{- end }}{{ end }}
+  </url>
+        {{- end }}
+      {{- end }}
+    {{- end }}
+  {{- end }}
+</urlset>
