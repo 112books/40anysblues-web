@@ -1,6 +1,6 @@
 ---
 title: Woolfi
-nom_complet: Javier 'Wolfi' Alonso
+nom_complet: Javier 'Woolfi' Alonso
 nom_real: Javier Alonso Artieda
 malnom: Woolfi
 born_year: 1963
