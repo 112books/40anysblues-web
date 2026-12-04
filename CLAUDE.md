@@ -313,14 +313,19 @@ Linux» o «fotografia de gran format», en els tres idiomes.
   pàgines agafarien la mateixa data i el `lastmod` seria mentida. Conseqüència
   pràctica: qualsevol canvi de contingut, en fer commit, actualitza el `lastmod`
   del sitemap sense tocar res més.
-- **`/sitemap.xml` no és l'índex d'Hugo, sinó un sol mapa amb totes les
-  llengües**: `layouts/_default/sitemapindex.xml` genera un `<urlset>` amb les
-  969 URL (323 per idioma) i les seves variants `hreflang`. Es va canviar l'1 de
-  desembre de 2026 perquè Search Console no va poder llegir mai l'índex (sortia
-  «No s'ha pogut recollir» des del primer enviament). Així Google només ha de
-  recollir un fitxer, que és també el format que recomana per a llocs
-  multillengua. Els mapes per idioma es continuen generant a `/ca/`, `/es/` i
-  `/en/` amb el mateix `_default/sitemap.xml`.
+- **Se sotmeten els tres mapes per idioma**, no l'índex: a Search Console
+  s'envien `/ca/sitemap.xml`, `/es/sitemap.xml` i `/en/sitemap.xml` (323 URL
+  cadascun) i `static/robots.txt` els declara. El 4 de desembre de 2026 els tres
+  van passar a estat «Correcta» amb 323 pàgines descobertes cadascun.
+- **No s'ha de reintroduir un mapa únic a `/sitemap.xml`.** Entre l'1 i el 4 de
+  desembre hi va haver `layouts/_default/sitemapindex.xml`, que generava un sol
+  `<urlset>` amb les 969 URL. Es va fer perquè Search Console marcava
+  `/sitemap.xml` com a «No s'ha pogut recollir», però l'1 de desembre el fitxer
+  era encara l'índex de 496 B i el 4 de desembre, amb el `<urlset>` de 540 KB, la
+  fila continuava fallant mentre que les tres URL noves es llegien a la primera.
+  La conclusió és que l'estat estava enganxat a aquella URL concreta de Search
+  Console, no al fitxer. S'ha eliminat la plantilla i `/sitemap.xml` torna a ser
+  l'índex estàndard d'Hugo.
 
 ### Schema.org
 

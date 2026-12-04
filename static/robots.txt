@@ -1,5 +1,5 @@
 # 40 Anys de Blues a Barcelona — https://40anysblues.112books.eu/
-# robots.txt — actualitzat 2026-11-11
+# robots.txt — actualitzat 2026-12-04
 # Resum del lloc per a models de llenguatge: https://40anysblues.112books.eu/llms.txt
 
 # Cercadors principals
@@ -58,4 +58,9 @@ Disallow: /
 User-agent: *
 Allow: /
 
-Sitemap: https://40anysblues.112books.eu/sitemap.xml
+# Un mapa per idioma. Són els que Search Console llegeix correctament
+# (4/12/2026: estat «Correcta», 323 URL cadascun). L'índex /sitemap.xml no es
+# declara aquí: la seva fila a Search Console queda enganxada a un error antic.
+Sitemap: https://40anysblues.112books.eu/ca/sitemap.xml
+Sitemap: https://40anysblues.112books.eu/es/sitemap.xml
+Sitemap: https://40anysblues.112books.eu/en/sitemap.xml
