@@ -586,6 +586,18 @@ Sempre cursiva amb link a fitxa: `*[Manuel López Poy](/autors/manuel-lopez-poy/
   (`/bands/the%20suitcase%20brothers/` en lloc de `/bands/the-suitcase-brothers/`).
 - [x] Estadístiques: la pàgina `/stats` ja és multilingüe (dies de la setmana, textos
   dels gràfics, format de números per idioma) i calcula el període en hora local.
+- [ ] **Visibilitat del web (auditoria del 2026-12-17).** El web està bé però
+  no surt als cercadors: cap fitxa de músic indexada i gairebé cap enllaç
+  entrant. Per ordre d'impacte:
+  - [ ] **Enllaços entrants**: demanar-los als 148 músics, a la Societat de
+    Blues de Barcelona, a les sales i al Festival de Blues. És el que mourà les
+    visites; la resta és secundari.
+  - [ ] **Mirar Search Console** (impressions i clics per consulta i pàgina) en
+    lloc de `/stats`: GoatCounter només compta el trànsit amb JavaScript.
+  - [ ] **Decidir què es fa amb les 422 formacions en noindex** (1266 URL, el
+    56% del web). Per recuperar-les caldria donar-los contingut propi.
+  - [ ] `sameAs` i `ProfilePage` a les fitxes de músic: demana un camp nou a
+    `_fitxes/` i al generador (la Viquipèdia o Wikidata de cada músic).
 - [ ] Brevo DNS: traduir templates al català
 - [x] Obertura del web el 6/11: avançada de les 18:00 a les 08:00 perquè aquell dia no hi havia ningú amb ordinador. Verificat que la porta no surt i que el panell es plega als 5 segons; a les 18:00 el contingut passa sol al mode «avui».
 - [ ] Confirmar el recompte final de músics: 148 documentats (fitxes = pàgines). Si el llibre imprès en té més, calen les fitxes que falten
