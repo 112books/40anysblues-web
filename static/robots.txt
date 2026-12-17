@@ -1,19 +1,29 @@
 # 40 Anys de Blues a Barcelona — https://40anysblues.112books.eu/
-# robots.txt — actualitzat 2026-12-04
+# robots.txt — actualitzat 2026-12-17
 # Resum del lloc per a models de llenguatge: https://40anysblues.112books.eu/llms.txt
+
+# Fitxers de servei que no han d'entrar a l'índex ni gastar pressupost de
+# rastreig: el bolcat d'estadístiques (/stats-data.json, que fa desenes de MB)
+# i l'índex de la cerca interna.
 
 # Cercadors principals
 User-agent: Googlebot
 Allow: /
+Disallow: /stats-data.json
+Disallow: /index.json
 
 User-agent: Googlebot-Image
 Allow: /
 
 User-agent: Bingbot
 Allow: /
+Disallow: /stats-data.json
+Disallow: /index.json
 
 User-agent: Applebot
 Allow: /
+Disallow: /stats-data.json
+Disallow: /index.json
 
 User-agent: DuckDuckBot
 Allow: /
@@ -21,21 +31,31 @@ Allow: /
 # Assistents i cercadors amb IA: poden llegir i citar el contingut
 User-agent: GPTBot
 Allow: /
+Disallow: /stats-data.json
+Disallow: /index.json
 
 User-agent: OAI-SearchBot
 Allow: /
+Disallow: /stats-data.json
+Disallow: /index.json
 
 User-agent: ChatGPT-User
 Allow: /
 
 User-agent: ClaudeBot
 Allow: /
+Disallow: /stats-data.json
+Disallow: /index.json
 
 User-agent: Claude-SearchBot
 Allow: /
+Disallow: /stats-data.json
+Disallow: /index.json
 
 User-agent: PerplexityBot
 Allow: /
+Disallow: /stats-data.json
+Disallow: /index.json
 
 User-agent: Perplexity-User
 Allow: /
@@ -57,6 +77,8 @@ Disallow: /
 # Resta: permès
 User-agent: *
 Allow: /
+Disallow: /stats-data.json
+Disallow: /index.json
 
 # Un mapa per idioma. Són els que Search Console llegeix correctament
 # (4/12/2026: estat «Correcta», 323 URL cadascun). L'índex /sitemap.xml no es

@@ -15,6 +15,7 @@
   {{ if not (in $exclosos $id) }}{{ $musics = $musics | append . }}{{ end }}
 {{ end }}
 {{ $randomMusic := index (shuffle $musics) 0 }}
+{{ $imatgeRandom := partial "foto.html" (dict "page" $randomMusic) }}
 
 
 <section class="home-hero">
@@ -41,13 +42,19 @@
 <section class="home-random">
   <div class="container">
     <div class="random-grid">
+      {{/* El músic destacat surt també a l'HTML del servidor, amb l'enllaç i la
+           foto: abans el text i la foto els posava el JavaScript i un cercador
+           no veia cap enllaç des de la portada cap a les fitxes. El script de
+           sota continua triant-ne un a l'atzar en carregar la pàgina. */}}
       <div class="random-card random-card--music" id="random-music-card">
-        <div class="random-foto" id="random-foto" style="display:none">
-          <img id="random-img" src="" alt="">
+        <div class="random-foto" id="random-foto"{{ if not $imatgeRandom }} style="display:none"{{ end }}>
+          {{ if $imatgeRandom }}
+          {{ partial "img.html" (dict "res" $imatgeRandom "alt" $randomMusic.Title "sizes" "(max-width: 600px) 90vw, 320px" "loading" "eager") }}
+          {{ end }}
         </div>
         <span class="random-label">{{ i18n "home_random_label" }}</span>
-        <h2 class="random-name"><a id="random-link" href="#">—</a></h2>
-        <p class="random-meta" id="random-meta"></p>
+        <h2 class="random-name"><a id="random-link" href="{{ $randomMusic.RelPermalink }}">{{ $randomMusic.Title }}</a></h2>
+        <p class="random-meta" id="random-meta">{{ delimit ($randomMusic.Params.instruments | default slice) " · " }}</p>
       </div>
       {{/* Embed músics data for JS random pick */}}
       <script>
@@ -58,10 +65,17 @@
         var list = window.__musics__ || [];
         if (!list.length) return;
         var m = list[Math.floor(Math.random() * list.length)];
+        var imgEl = document.getElementById('random-img');
+        if (!imgEl) {
+          imgEl = document.createElement('img');
+          imgEl.id = 'random-img';
+          var foto = document.getElementById('random-foto');
+          if (foto) foto.appendChild(imgEl);
+        }
         document.getElementById('random-link').href = m.url;
         document.getElementById('random-link').textContent = m.title;
-        document.getElementById('random-img').src = m.img;
-        document.getElementById('random-img').alt = m.title;
+        imgEl.src = m.img;
+        imgEl.alt = m.title;
         document.getElementById('random-foto').style.display = '';
         document.getElementById('random-meta').textContent = Array.isArray(m.instruments) ? m.instruments.join(' · ') : '';
       })();
@@ -97,6 +111,41 @@
   </div>
 </section>
 
+{{/* Porta d'entrada a l'arxiu. La portada no enllaçava cap fitxa de músic ni cap
+     dels índexs (grups, instruments, autors, bibliografia): tot el camí de
+     rastreig passava per /musics/. */}}
+<section class="home-musics">
+  <div class="container">
+    <h2 class="section-title">{{ i18n "home_musics_titol" }}</h2>
+    <p class="home-musics-intro">{{ i18n "home_musics_intro" (dict "num" hugo.Data.stats.total_musics "formacions" hugo.Data.stats.total_formacions "instruments" hugo.Data.stats.total_instruments) }}</p>
+    <div class="musics-grid">
+      {{ $llista := sort $musics "Params.ordre" }}
+      {{ range $i, $p := $llista }}{{ if eq (mod $i 18) 0 }}
+      {{ $img := partial "foto.html" (dict "page" $p) }}
+      <a href="{{ $p.RelPermalink }}" class="musico-card">
+        <div class="card-foto">
+          {{ if $img }}{{ partial "img.html" (dict "res" $img "alt" $p.Title "sizes" "(max-width: 600px) 45vw, 220px") }}
+          {{ else }}<div class="card-foto-placeholder"></div>{{ end }}
+        </div>
+        <div class="card-nom">{{ $p.Title }}</div>
+        <div class="card-meta">{{ with $p.Params.born_year }}{{ . }}{{ end }}{{ with $p.Params.born_city }} · {{ . }}{{ end }}</div>
+        <div class="card-instruments">{{ delimit ($p.Params.instruments | default slice) " · " }}</div>
+      </a>
+      {{ end }}{{ end }}
+    </div>
+    <nav class="home-explora" aria-label="{{ i18n "home_explora_aria" }}">
+      <a href="{{ relLangURL "/musics/" }}">{{ i18n "home_explora_musics" (dict "num" hugo.Data.stats.total_musics) }}</a>
+      <a href="{{ relLangURL "/bands/" }}">{{ i18n "home_explora_bandes" (dict "num" hugo.Data.stats.total_formacions) }}</a>
+      <a href="{{ relLangURL "/instruments/" }}">{{ i18n "home_explora_instruments" (dict "num" hugo.Data.stats.total_instruments) }}</a>
+      <a href="{{ relLangURL "/historia/" }}">{{ i18n "nav_historia" }}</a>
+      <a href="{{ relLangURL "/sales/" }}">{{ i18n "nav_sales" }}</a>
+      <a href="{{ relLangURL "/entitats/" }}">{{ i18n "nav_entitats" }}</a>
+      <a href="{{ relLangURL "/autors/" }}">{{ i18n "home_explora_autors" }}</a>
+      <a href="{{ relLangURL "/bibliografia/" }}">{{ i18n "home_explora_bibliografia" }}</a>
+      <a href="{{ relLangURL "/fotografia/" }}">{{ i18n "nav_fotografia" }}</a>
+    </nav>
+  </div>
+</section>
 
 <section class="home-autors">
   <div class="container">

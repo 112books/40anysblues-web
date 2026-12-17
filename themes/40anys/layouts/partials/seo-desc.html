@@ -38,6 +38,26 @@
     {{- end -}}
   {{- else if and (eq .Section "bibliografia") (eq .Kind "page") -}}
     {{- $d = i18n "seo_desc_llibre" (dict "titol" .Title "autor" (.Params.autor | default "")) -}}
+  {{- else if and (eq .Section "musics") (eq .Kind "page") -}}
+    {{- /* Les fitxes de music agafaven el resum de la bio, que es talla a mitja
+         frase. Ara es construeix amb les dades del frontmatter: nom, instruments,
+         ciutat i formacions, amb la cua de l'arxiu. Les formacions només s'hi
+         posen si cap sencer dins dels 158 caracters. */ -}}
+    {{- $p := . -}}
+    {{- $cua := i18n "seo_desc_music_cua" -}}
+    {{- $trossos := slice .Title -}}
+    {{- with .Params.instruments -}}{{- $trossos = $trossos | append (delimit . ", ") -}}{{- end -}}
+    {{- with .Params.born_city -}}{{- $trossos = $trossos | append . -}}{{- end -}}
+    {{- $curta := printf "%s. %s" (delimit $trossos ". ") $cua -}}
+    {{- $d = $curta -}}
+    {{- with $p.Params.bands -}}
+      {{- range (slice 3 2 1) -}}
+        {{- if eq $d $curta -}}
+          {{- $amb := printf "%s. %s. %s" (delimit $trossos ". ") (i18n "seo_desc_music_bandes" (dict "bandes" (delimit (first . $p.Params.bands) ", "))) $cua -}}
+          {{- if le (len $amb) 158 -}}{{- $d = $amb -}}{{- end -}}
+        {{- end -}}
+      {{- end -}}
+    {{- end -}}
   {{- else -}}
     {{- with .Summary -}}{{- $d = . | plainify -}}{{- end -}}
   {{- end -}}

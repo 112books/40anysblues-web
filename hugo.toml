@@ -75,12 +75,24 @@ enableGitInfo = true
   # Fragments de camí que queden fora del sitemap perquè porten robots=noindex
   # (pàgines de servei: cerca i estadístiques). Es comprova a
   # themes/40anys/layouts/_default/sitemap.xml.
-  sitemap_exclos = ['/cerca/', '/stats/']
+  sitemap_exclos = ['/cerca/', '/stats/', '/visites/']
   # Músics que no surten mai al «Músic destacat» de la portada (id = carpeta)
   aleatori_exclosos = ['toni-pedrol', 'julio-lobos', 'carrie-lewis', 'quico-pi-de-la-serra']
 
 [outputs]
   home = ["HTML", "JSON"]
+
+# El resum per a models de llenguatge (/llms.txt) es genera a la compilació amb
+# les xifres de data/stats.yaml, perquè no quedi mai desfasat com quan era un
+# fitxer escrit a mà. Nomes surt al català, que es l'idioma principal.
+[outputFormats.LLMS]
+  mediaType = 'text/plain'
+  baseName = 'llms'
+  isPlainText = true
+  notAlternative = true
+
+[languages.ca.outputs]
+  home = ["HTML", "JSON", "LLMS"]
 
 [markup]
   [markup.goldmark]

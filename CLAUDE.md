@@ -362,9 +362,13 @@ confirmades per l'autor l'11 de novembre de 2026.
   (GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot, Claude-SearchBot,
   PerplexityBot…) i bloqueja els d'ús exclusivament d'entrenament
   (Google-Extended, CCBot, Omgilibot).
-- `static/llms.txt` és el resum del lloc per a models de llenguatge: què és,
+- `/llms.txt` és el resum del lloc per a models de llenguatge: què és,
   pàgines principals, dades clau, autors, llibres i condicions de citació.
-  **S'ha d'actualitzar a mà** quan canviïn les xifres o s'afegeixin seccions.
+  **Es genera a la compilació** amb les xifres de `data/stats.yaml`
+  (format de sortida `LLMS` a `hugo.toml`, plantilla
+  `themes/40anys/layouts/index.llms.txt`); ja no és un fitxer escrit a mà. Si
+  s'afegeix una secció nova al lloc, cal afegir-la a la llista de la plantilla.
+  Només es genera en català.
 - `scripts/seo-audit.py` revisa l'HTML generat: descripcions que cauen al text
   general, canonical, hreflang, títols repetits i validesa del JSON-LD.
 
@@ -385,6 +389,40 @@ confirmades per l'autor l'11 de novembre de 2026.
   **Pendent a la font**: cal fer el mateix canvi a `_fitxes/alan-bike.md` del
   repo privat; si no, la propera regeneració de `content/ca/musics/` el
   reintrodueix.
+
+### Auditoria del 17 de desembre de 2026
+
+L'informe complet és a `docs/auditoria-seo-geo-2026-12-17.md`. El diagnòstic:
+el web està tècnicament bé però **no surt als cercadors** (cap fitxa de músic
+indexada, 640 pàgines vistes des del setembre, gairebé cap enllaç entrant). Les
+correccions fetes aquell dia:
+
+- **Descripcions de les fitxes de músic**: ja no són el resum de la bio tallat a
+  mitja frase. `seo-desc.html` les construeix amb el frontmatter (nom,
+  instruments, ciutat i formacions, amb la cua de l'arxiu). Les formacions
+  només s'hi posen si cap sencera dins dels 158 caràcters.
+- **Portada**: el «músic destacat» surt també a l'HTML del servidor (abans el
+  text i l'enllaç els posava el JavaScript i no hi havia cap camí de rastreig), i
+  hi ha una secció nova `home-musics` amb vuit fitxes i enllaços a tots els
+  índexs (grups, instruments, autors, bibliografia…). El `<main>` de la portada
+  passa de 9 a 25 enllaços interns.
+- **`/llms.txt` generat**: ja no és un fitxer escrit a mà; surt a la compilació
+  amb les xifres de `data/stats.yaml` (format de sortida `LLMS` a `hugo.toml`,
+  plantilla `themes/40anys/layouts/index.llms.txt`). Així no queda desfasat.
+  Només es genera en català.
+- **`static/stats-data.json`**: `fetch-stats.py` el poda abans de desar-lo
+  (deixa el camí i el total de cada dia amb visites). Passa de 36 MB a uns
+  65 KB. `robots.txt` el bloqueja, juntament amb `/index.json`.
+- **`og:image` en JPEG**: la imatge de compartició era WebP i Meta
+  (Facebook, Instagram, WhatsApp) no el garanteix.
+- **Dates als `Article`**: `datePublished` i `dateModified` a `/historia/` i
+  `/fotografia/`, a partir de l'historial de git.
+- **`/visites/`** (el llibre de visites, 52 paraules) passa a `noindex, follow`
+  des de `params.sitemap_exclos`.
+
+Pendent, i és el que mourà les visites: **enllaços entrants** (els 148 músics, la
+Societat de Blues, les sales, el Festival) i mirar **Search Console** en lloc de
+`/stats`, que només compta el trànsit amb JavaScript.
 
 
 

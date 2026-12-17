@@ -5,6 +5,10 @@ Genera static/stats-data.json amb els períodes de 30, 90 i 365 dies perquè la
 pàgina /stats/ no hagi de cridar l'API des del navegador: així no depèn de CORS,
 no exposa el token i no falla si l'API té un problema puntual.
 
+El fitxer es poda abans de desar-lo: l'API retorna, per a cada camí, les
+sèries diàries i horàries (24 números per dia i camí). Amb el període «total»
+això eren 36 MB, i la pàgina només fa servir el camí i el total de cada dia.
+
 Variable d'entorn: GOATCOUNTER_TOKEN (secret del repositori).
 """
 
@@ -30,12 +34,33 @@ def api(path, params, intents=4):
     for i in range(intents):
         try:
             req = urllib.request.Request(url, headers={"Authorization": "Bearer " + TOKEN})
-            with urllib.request.urlopen(req, timeout=30) as resp:
+            with urllib.request.urlopen(req, timeout=120) as resp:
                 return json.load(resp)
         except Exception as e:
             ultim = e
             time.sleep(2 * (i + 1))
     raise ultim
+
+
+def poda_hits(payload, inici, fi):
+    """Deixa només el que fa servir la pàgina /stats/.
+
+    Es queda el camí i el total de cada dia amb visites, dins del rang real.
+    Els dies sense visites no calen perquè la pàgina ja parteix d'una llista de
+    dies a zero, i les sèries horàries no es fan servir enlloc.
+    """
+    des_de, fins_a = inici.isoformat(), fi.isoformat()
+    hits = []
+    for item in payload.get("hits", []):
+        series = []
+        for st in item.get("stats", []):
+            dia = (st.get("day") or "")[:10]
+            diari = st.get("daily") or 0
+            if diari and des_de <= dia <= fins_a:
+                series.append({"day": dia, "daily": diari})
+        if series:
+            hits.append({"path": item.get("path", ""), "stats": series})
+    return {"hits": hits}
 
 
 def main():
@@ -60,7 +85,7 @@ def main():
         try:
             out["periods"][str(days)] = {
                 "range": rng,
-                "hits": api("/stats/hits", {"limit": 500, "start": qstart.isoformat(), "end": rng["end"]}),
+                "hits": poda_hits(api("/stats/hits", {"limit": 500, "start": qstart.isoformat(), "end": rng["end"]}), start, end),
                 "refs": api("/stats/toprefs", {"limit": 20, "start": qstart.isoformat(), "end": rng["end"]}),
             }
         except Exception as e:
@@ -69,7 +94,7 @@ def main():
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(OUT, "w", encoding="utf-8") as fh:
         json.dump(out, fh, ensure_ascii=False)
-    print("escrit", OUT)
+    print("escrit %s (%d KB)" % (OUT, os.path.getsize(OUT) // 1024))
     return 0
 
 

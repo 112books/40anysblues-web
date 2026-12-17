@@ -1,0 +1,44 @@
+{{- $s := hugo.Data.stats -}}
+{{- printf "# 40 Anys de Blues a Barcelona\n" -}}
+{{- printf "# llms.txt — resum llegible per IA\n" -}}
+{{- printf "# https://40anysblues.112books.eu/\n" -}}
+{{- printf "# Actualitzat: %s\n" (now.Format "2006-01-02") -}}
+{{- printf "\n## Sobre aquest lloc\n\n" -}}
+{{- printf "%s\n\n" "\"40 Anys de Blues a Barcelona\" és un arxiu fotogràfic i biogràfic que documenta l'escena del blues barcelonina. El projecte el va crear el fotògraf Joan Linux (Joan Martínez i Serres, Barcelona 1972) durant la pandèmia de COVID-19, amb textos biogràfics de Manuel López Poy, periodista i autor de sis llibres sobre història del blues." -}}
+{{- printf "%s\n\n" (printf "L'arxiu recull %d músics que han contribuït a l'escena del blues de Barcelona des dels orígens fins avui. Totes les fotografies es van fer en estudi amb processos fotoquímics analògics. El projecte es publica com a llibre físic (tardor 2026) i com aquest arxiu web." $s.total_musics) -}}
+{{- printf "## Dades clau\n\n" -}}
+{{- printf "- %d músics documentats, cadascun amb fitxa, retrat i biografia\n" $s.total_musics -}}
+{{- printf "- %d formacions musicals catalogades\n" $s.total_formacions -}}
+{{- printf "- %d fotografies d'estudi (analògiques, blanc i negre)\n" $s.total_fotos -}}
+{{- printf "- %d instruments representats\n" $s.total_instruments -}}
+{{- printf "- %d anys d'història del blues barceloní documentats\n" $s.anys_escena -}}
+{{- printf "- %d ciutats d'origen dels músics\n" $s.total_ciutats -}}
+{{- printf "- Primer concert de blues a Barcelona: Big Bill Broonzy, Teatre Capsa, 11 de maig de 1953\n" -}}
+{{- printf "- Sales emblemàtiques: Cova del Drac, La Boîte, Jamboree, Pipa Club, Tia Felipa\n" -}}
+{{- printf "- Institució de referència: Societat de Blues de Barcelona (fundada el 2005)\n" -}}
+{{- printf "- Publicació anual de l'entitat: «Anuario del Blues»\n" -}}
+{{- printf "\n## Autors\n\n" -}}
+{{- printf "- Joan Linux — fotògraf i editor. Més de 20 anys documentant blues i música en directe. Fotògraf oficial del Festival de Blues de Barcelona. https://about.pocallum.cat\n" -}}
+{{- printf "- Manuel López Poy — periodista i historiador del blues. Autor de: \"Camino a la libertad, historia social del blues\"; \"Todo Blues\"; \"Los días azules, historias de blues\"; \"Entre el cielo y el infierno, efemérides del blues\"; \"Blues, la novela gráfica\". Director dels documentals \"Barnablues\" i \"Hondarribia Crossroads\". Editor de l'«Anuario del Blues» (Societat de Blues de Barcelona).\n" -}}
+{{- printf "\n## Seccions del lloc\n\n" -}}
+{{- printf "Català (idioma principal, a l'arrel):\n" -}}
+{{- range slice
+  (slice "Biografies de músics" (relURL "/musics/"))
+  (slice "Grups i formacions" (relURL "/bands/"))
+  (slice "Instruments" (relURL "/instruments/"))
+  (slice "Història del blues a Barcelona" (relURL "/historia/"))
+  (slice "Sales de blues" (relURL "/sales/"))
+  (slice "Entitats de suport" (relURL "/entitats/"))
+  (slice "El projecte" (relURL "/projecte/"))
+  (slice "La fotografia de gran format" (relURL "/fotografia/"))
+  (slice "Autors" (relURL "/autors/"))
+  (slice "Bibliografia" (relURL "/bibliografia/"))
+  (slice "Estadístiques públiques" (relURL "/stats/"))
+-}}
+{{- printf "- %s: %s\n" (index . 0) (absURL (index . 1)) -}}
+{{- end -}}
+{{- printf "\nCastellà: https://40anysblues.112books.eu/es/\nAnglès: https://40anysblues.112books.eu/en/\n" -}}
+{{- printf "Mapes del lloc: https://40anysblues.112books.eu/ca/sitemap.xml · /es/sitemap.xml · /en/sitemap.xml\n" -}}
+{{- printf "\n## Idioma\n\nTres idiomes amb el mateix contingut: català (ca, per defecte), castellà (es) i anglès (en). Cada pàgina indica les versions equivalents amb hreflang i té un enllaç de canvi d'idioma. Els noms propis (persones, bandes, sales, entitats) es mantenen en l'original.\n" -}}
+{{- printf "\n## Llicència\n\nTots els textos biogràfics: copyright Manuel López Poy. Totes les fotografies: copyright Joan Linux / 112Books.\nEl contingut pot ser citat amb finalitats informatives amb atribució a \"40 Anys de Blues a Barcelona, 112Books (2026)\".\n" -}}
+{{- printf "\n## Editor\n\n112Books — Barcelona\nContacte: https://40anysblues.112books.eu/contacte/\n" -}}

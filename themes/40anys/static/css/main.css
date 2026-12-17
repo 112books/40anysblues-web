@@ -317,6 +317,15 @@ img { max-width: 100%; height: auto; display: block; }
 .home-llibres { padding: 0 0 5rem; }
 .home-autors { padding: 4rem 0; border-top: 1px solid var(--border); }
 .home-numeros { padding: 4rem 0; border-top: 1px solid var(--border); }
+.home-musics { padding: 4rem 0; border-top: 1px solid var(--border); }
+.home-musics-intro { font-size: .95rem; color: var(--text2); margin-bottom: 2rem; max-width: 62ch; }
+.home-explora { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; margin-top: 2rem; }
+.home-explora a {
+  font-size: .85rem; color: var(--text);
+  border-bottom: 1px solid var(--border); padding-bottom: 2px;
+  transition: color .15s, border-color .15s;
+}
+.home-explora a:hover { color: var(--accent-light); border-color: var(--accent-light); }
 .home-gracies { padding: 4rem 0; border-top: 1px solid var(--border); }
 .section-title {
   font-family: var(--font-head);
